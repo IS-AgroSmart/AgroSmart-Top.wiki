@@ -1,7 +1,44 @@
-<https://github.com/IS-AgroSmart/AgroSmart-Top> contiene instrucciones detalladas para el despliegue de la aplicación. La versión simplificada es:
+# Instalación para desarrolladores (development)
 
+**Nota:** Estas instrucciones no han sido probadas, ya que el autor no tiene acceso a una computadora con una instalación limpia de Ubuntu para verificarlas. En caso de errores o dudas, Google+StackOverflow pueden ayudar.
+
+1. Instalar un IDE de Python (Pycharm recomendado) y un IDE para Vue (Visual Studio Code recomendado).
+1. Instalar Docker y Docker Compose.
+1. Instalar NPM y Git.
+1. Clonar el repositorio raíz en alguna carpeta (p. ej., `~/AgroSmart`): `git clone --recurse-submodules https://github.com/IS-AgroSmart/AgroSmart-Top ~/AgroSmart`. Atención: el flag `--recurse-submodules` es indispensable.
+1. Instalar los paquetes de NPM necesarios para el frontend: `cd ~/AgroSmart/app/frontend; npm install`. Verificar que se haya creado la carpeta `~/AgroSmart/app/frontend/node_modules`
+1. Crear el archivo `~/AgroSmart/app/IngSoft1/settings.ini`, llenarlo con los secretos necesarios. Este archivo está agregado al .gitignore y NUNCA debe ser expuesto. Los desarrolladores anteriores tienen (o, al menos, deben tener) una copia.
+1. Abrir un shell en `~/AgroSmart` y ejecutar `PREFIX=$(pwd) docker-compose up`. La primera ejecución tomará bastante tiempo en iniciar, ya que se deben descargar y construir imágenes de Docker relativamente grandes.
+1. Cuando todos los contenedores se hayan iniciado y `http://localhost` muestre la página de login, configurar el contenedor de Django:
+    1. Abrir otro shell y ejecutar `docker exec -it container-django /bin/sh`. Esto abrirá un shell en el container de Django.
+    1. Ejecutar `python3 manage.py migrate` y `python3 manage.py collectstatic`.
+    1. Ejecutar `python3 manage.py createsuperuser`, responder las preguntas. Esto crea un primer usuario en Django.
+1. Visitar la página de administración de Django (http://localhost/admin/core/user/) y proveer las credenciales del paso anterior. Editar el único usuario existente. Al final, en el dropdown que tiene el valor "type: DemoUser", cambiarlo a Admin. Esto permitirá que el usuario pueda crear vuelos y desbloqueará la página de administración. Guardar los cambios.
+1. Agregar el estilo usado por los índices de vegetación a Geoserver:
+    1. Visitar la página de administración de Geoserver (http://localhost/geoserver/geoserver/web)
+    1. Iniciar sesión (las credenciales por defecto son `admin/geoserver`)
+    1. Volver a la URL http://localhost/geoserver/geoserver/web (el servidor redirige automáticamente a http://localhost/geoserver/web después del login, pero esta URL no es válida)
+    1. Hacer clic en la opción "Styles" en el sidebar de la izquierda, y en "Add a new Style"
+![Hacer clic en la opción "Styles" en el sidebar de la izquierda](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/geoserver_styles_1.png)
+![Hacer clic en "Add a new Style"](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/geoserver_styles_2.png)
+    1. Rellenar el formulario. El nombre debe ser exactamente `gradient`. Dejar el Workspace en blanco y el formato en SLD, como debe ser por defecto. En el cuadro de texto, pegar los contenidos de <https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/gradient.xml>
+![Completar el formulario para el nuevo estilo](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/geoserver_styles_3.png)
+    1. Hacer clic en Submit, abajo. Verificar que la lista de estilos ahora contenga una nueva entrada llamada `gradient`.
+1. Subir la imagen de la leyenda al container de Geoserver: Con los containers activos, abrir un nuevo shell en `~/AgroSmart` y ejecutar `docker cp gradient.png container-geoserver:/opt/geoserver/data_dir/styles/gradient.png`
+
+# Ejecución
+
+Cuando se desee ejecutar los contenedores, se debe abrir un shell en la carpeta raíz de la aplicación (aquí `~/AgroSmart`) y ejecutar `PREFIX=$(pwd) docker-compose up`. La aplicación estará disponible en el puerto 80 (<http://localhost>).
+
+Para detener los contenedores, se presiona Ctrl+C en el shell que contiene los logs de Docker. Esto envía una señal de apagado a todos los contenedores.
+
+# Instalación en servidor (production)
+
+<https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/README.md> contiene instrucciones detalladas para el despliegue de la aplicación. La versión simplificada es:
+
+1. Actualizar el OS, instalar los paquetes necesarios.
 1. Clonar el repositorio con sus submódulos.
-1. Crear el archivo settings.ini y llenarlo con los secretos.
+1. Crear el archivo `settings.ini` y llenarlo con los secretos.
 1. Iniciar los contenedores de Docker.
 1. Ejecutar las migraciones en el contenedor de Django y crear un primer superusuario.
 1. Algunos pasos adicionales para configurar Geoserver, detallados en [el README](https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/README.md).
