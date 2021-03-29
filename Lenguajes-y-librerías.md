@@ -24,5 +24,5 @@ El frontend usa la siguientes librerías principales:
 * Vue para la funcionalidad base.
 * [Bootstrap-Vue](https://bootstrap-vue.org/) para dar estilo a toda la aplicación en base a [Bootstrap](https://getbootstrap.com/).
 * [Axios](https://github.com/axios/axios) para realizar los requests HTTP al backend.
-* [Vuelayers](https://vuelayers.github.io/) (que envuelve [OpenLayers](https://openlayers.org/) para mostrar los mapas de los vuelos.
+* [Vuelayers](https://vuelayers.github.io/) (que envuelve [OpenLayers](https://openlayers.org/)) para mostrar los mapas de los vuelos.
 * [vue-jest](https://github.com/vuejs/vue-jest) para las pruebas unitarias. 
