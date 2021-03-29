@@ -8,3 +8,5 @@ La aplicación incluye monitoreo de la computadora host, mediante una combinaci�
 * [Grafana](https://grafana.com/) para mostrar dashboards con la información almacenada en Prometheus.
 
 El dashboard de Grafana está disponible en <https://flysensorec.com/grafana>. Las credenciales necesarias para entrar son secretas (obviamente).
+
+TODO imagen dashboard Grafana
