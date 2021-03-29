@@ -12,6 +12,36 @@ Hasta el momento, el proyecto ha usado una versión menos estricta de [Gitflow](
 
 # Repositorio raíz (AgroSmart-Top)
 
-TODO resumen submodules
+<https://github.com/IS-AgroSmart/AgroSmart-Top> incluye el código fuente, que está alojado en <https://github.com/IS-AgroSmart/AgroSmart-Web>, como un [submódulo de Git](https://www.atlassian.com/git/tutorials/git-submodule). De esta forma, los cambios en el código fuente se pueden realizar de forma independiente. Cuando se desea integrar estos cambios en la aplicación, se actualiza el submódulo en el repositorio raíz, lo cual actualiza la versión del código fuente que se usa.
 
-TODO explicar diferencia entre deploy y master, y cómo mantenerlas sincronizadas
+El uso de submódulos es similar a usar un paquete de Python, por ejemplo. La versión usada por la aplicación (`AgroSmart-Top`) se mantiene fija aunque se hagan nuevos commit al `master` de `AgroSmart-Web`. Cuando se necesiten las nuevas funcionalidades, se actualiza la versión de `AgroSmart-Web` a la que se hace referencia en `AgroSmart-Top`.
+
+Para actualizar la versión de `AgroSmart-Web` usada en `AgroSmart-Top`, se hace `git add app; git commit -m "Update submodule app"` en `~/AgroSmart`. Esto crea un nuevo commit que actualiza la versión del código a la que se hace referencia en la aplicación.
+
+![Commits que actalizan submodule](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/submodules.png)
+
+En la figura de arriba, los commits con mensaje "Updated submodule app" únicamente contienen una actualización del submódulo `app`, que apunta a <https://github.com/IS-AgroSmart/AgroSmart-Web> (por ejemplo, ver <https://github.com/IS-AgroSmart/AgroSmart-Top/commit/149bf387342b85360fc6f3d990018e7e76a3ecde>).
+
+Los commits con mensaje "Merge branch 'master' into deploy" pertenecen a la rama `deploy`, e integran todos los cambios en la rama de despliegue, que es la rama activa en el servidor.
+
+## `deploy` vs. `master`
+
+<https://github.com/IS-AgroSmart/AgroSmart-Top> tiene dos ramas principales: `master` y `deploy`. El contenido es el mismo, excepto los cambios en `docker-compose.yml` que son necesarios para agregar certificados HTTPS al servidor. [Esta](https://github.com/IS-AgroSmart/AgroSmart-Top/compare/deploy) es la comparación entre ambas ramas: sólo hay un archivo diferente.
+
+Para integrar los cambios de `master` en `deploy`, hay que hacer un merge de `master` a `deploy`. Nótese que este merge va en la dirección contraria a la mayoría de merges, que integran los cambios de una rama a `master`. Por lo tanto, los comandos necesarios son:
+
+```
+git checkout deploy
+git merge master
+```
+
+La mayoría de merges no darán problemas. Si se han cambiado líneas de `docker-compose.yml` y Git no consigue determinar los cambios necesarios para el merge, habrá un conflicto que deberá resolverse manualmente. Debe verificarse que el commit resultante cumpla las siguientes condiciones:
+
+* Los contenedores de Traefik, Geoserver, Vue, Django, NodeODM y Grafana deben incluir el label `traefik.http.routers.???.entrypoints=websecure`
+* Los contenedores de Traefik, Geoserver, Vue, Django, NodeODM y Grafana deben incluir el label  ``traefik.http.routers.???.rule=Host(`flysensorec.com`) && ???`` (esto es, deben verificar que el host sea `flysensorec.com`, antes de las rutas propiamente dichas)
+* El contenedor de Traefik debe incluir los flags de `certificatesresolvers` en el campo `command:`
+* El contenedor de Traefik debe incluir los flags para crear el entrypoint `websecure` en el puerto 443, y para redirigir el entrypoint `web` a `websecure`.
+* El contenedor de Traefik debe exponer el puerto 443 (línea `- "443:443"` en `ports:`)
+* El contenedor de Traefik debe incluir un volumen `- "./letsencrypt:/letsencrypt"` en `volumes:` (esto expone la carpeta `/letsencrypt` del container al host y permite que la información del certificado SSL persista).
+
+![Diferencias entre deploy y master](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/deploy_diff.png)
