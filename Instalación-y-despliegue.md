@@ -34,10 +34,11 @@ Para detener los contenedores, se presiona Ctrl+C en el shell que contiene los l
 
 # Instalación en servidor (production)
 
-<https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/README.md> contiene instrucciones detalladas para el despliegue de la aplicación. Los pasos son muy similares a la instalación para desarrollo, con las diferencias de que no es necesario instalar IDES y se deberían elegir contraseñas más seguras. La versión simplificada es:
+<https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/README.md> contiene instrucciones detalladas para el despliegue de la aplicación. Los pasos son muy similares a la instalación para desarrollo, con las diferencias de que no es necesario instalar IDES y se deberían elegir contraseñas más seguras, y se sigue a la rama `deploy` en vez de `master`. La versión simplificada es:
 
 1. Actualizar el OS, instalar los paquetes necesarios.
 1. Clonar el repositorio con sus submódulos.
+1. Cambiar a la rama `deploy`.
 1. Instalar los paquetes de NPM.
 1. Crear el archivo `settings.ini` y llenarlo con los secretos.
 1. Iniciar los contenedores de Docker.
