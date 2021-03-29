@@ -4,12 +4,19 @@
 
 La barra lateral también contiene una lista de todas las páginas listadas a continuación.
 
+Las siguientes secciones contienen instrucciones para los desarrolladores del sistema.
+* [Instalación y despliegue](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Instalaci%C3%B3n-y-despliegue)
+* [Mantenimiento](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Mantenimiento)
+
+Las siguientes secciones son informativas. Explican la arquitectura del sistema, los lenguajes de programación, librerías y dependencias externas usadas, y un resumen de la estructura del sistema de archivos.
+
 * [Arquitectura](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Arquitectura)
 * [Lenguajes y librerías](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Lenguajes-y-librer%C3%ADas)
 * [Estructura del código](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Estructura-del-c%C3%B3digo)
 * [Servicios externos](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Servicios-externos)
-* [Instalación y despliegue](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Instalaci%C3%B3n-y-despliegue)
-* [Mantenimiento](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Mantenimiento)
+
+Las siguientes secciones contienen información útil para la operación continua del sistema (la filosofía de pruebas, mecanismos de CI y monitoreo de rendimiento y estado)
+
 * [Testing](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Testing)
 * [Integración continua](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Integraci%C3%B3n-continua)
 * [Observabilidad y monitoreo](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Observabilidad-y-monitoreo)
