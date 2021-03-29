@@ -15,6 +15,6 @@ Si se ha actualizado el código en el repositorio y hay que desplegar la nueva v
 1. En la misma ventana, ejecutar git pull con los flags apropiados (`git pull --recurse-submodules`)
 1. Si hace falta, ejecutar las migraciones de Django:
     1. `docker exec -it container-django /bin/sh` para acceder al shell del contenedor
-    1. `python3 manage.my migrate` en el shell interno
+    1. `python3 manage.py migrate` en el shell interno
     1. Ctrl+D o el comando `exit` para volver al shell del servidor
 1. Volver a ejecutar los contenedores 
