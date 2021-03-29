@@ -1,4 +1,4 @@
-En principio, la aplicación puede ejecutarse con un solo comando (`PREFIX=$(pwd) docker-compose up`)
+La aplicación puede iniciarse con un solo comando (`PREFIX=$(pwd) docker-compose up`). 
 
 # Estado de los contenedores
 
@@ -10,7 +10,7 @@ Se puede acceder a los logs de un contenedor específico con `docker logs <nombr
 
 # Actualizar el código
 
-Si se ha actualizado el código y hay que desplegar la nueva versión, se necesitan los siguientes pasos (más detallados en [el README de AgroSmart-Top](https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/README.md)):
+Si se ha actualizado el código en el repositorio y hay que desplegar la nueva versión, se necesitan los siguientes pasos (más detallados en [el README de AgroSmart-Top](https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/README.md)):
 1. Detener los contenedores con Ctrl+C en la ventana apropiada.
 1. En la misma ventana, ejecutar git pull con los flags apropiados (`git pull --recurse-submodules`)
 1. Si hace falta, ejecutar las migraciones de Django:
