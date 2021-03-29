@@ -9,4 +9,4 @@ La aplicación incluye monitoreo de la computadora host, mediante una combinaci�
 
 El dashboard de Grafana está disponible en <https://flysensorec.com/grafana>. Las credenciales necesarias para entrar son secretas (obviamente).
 
-TODO imagen dashboard Grafana
+![Dashboard de Grafana. Muestra el uso de recursos (CPU, RAM, disco duro)](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/grafana_dashboard.png)
