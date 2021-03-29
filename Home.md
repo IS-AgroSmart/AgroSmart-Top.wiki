@@ -7,6 +7,7 @@ La barra lateral también contiene una lista de todas las páginas listadas a co
 Las siguientes secciones contienen instrucciones para los desarrolladores del sistema.
 * [Instalación y despliegue](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Instalaci%C3%B3n-y-despliegue)
 * [Mantenimiento](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Mantenimiento)
+* [Git, commits y branches](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Git,-commits-y-branches)
 
 Las siguientes secciones son informativas. Explican la arquitectura del sistema, los lenguajes de programación, librerías y dependencias externas usadas, y un resumen de la estructura del sistema de archivos.
 
