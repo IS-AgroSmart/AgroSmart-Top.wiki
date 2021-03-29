@@ -6,4 +6,4 @@ Adicionalmente, un contenedor de [Traefik Proxy](https://traefik.io) provee un p
 
 Debido a la necesidad de diferentes servicios que deben iniciarse simultáneamente, la aplicación se distribuye como un conjunto de contenedores de Docker, usando Docker Compose para orquestar el despliegue de los diferentes contenedores. Los contenedores están en una red interna en la cual pueden acceder los unos a los otros sin restricciones, mientras que el acceso desde la computadora host o desde el exterior sólo ocurre a través del puerto 80/443, controlado por Traefik.
 
-TODO imagen diagrama de despliegue
+![Diagrama de despliegue de la aplicación](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/deployment_diagram.png)
