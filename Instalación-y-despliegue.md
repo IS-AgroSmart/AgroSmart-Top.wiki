@@ -10,9 +10,10 @@
 1. Crear el archivo `~/AgroSmart/app/IngSoft1/settings.ini`, llenarlo con los secretos necesarios. Este archivo está agregado al .gitignore y NUNCA debe ser expuesto. Los desarrolladores anteriores tienen (o, al menos, deben tener) una copia.
 1. Abrir un shell en `~/AgroSmart` y ejecutar `PREFIX=$(pwd) docker-compose up`. La primera ejecución tomará bastante tiempo en iniciar, ya que se deben descargar y construir imágenes de Docker relativamente grandes.
 1. Cuando todos los contenedores se hayan iniciado y `http://localhost` muestre la página de login, configurar el contenedor de Django:
-    1. Abrir otro shell y ejecutar `docker exec -it container-django /bin/sh`. Esto abrirá un shell en el container de Django.
-    1. Ejecutar `python3 manage.py migrate` y `python3 manage.py collectstatic`.
-    1. Ejecutar `python3 manage.py createsuperuser`, responder las preguntas. Esto crea un primer usuario en Django.
+    1. Abrir otro shell y ejecutar `docker exec container-django python3 manage.py migrate`
+    1. En el mismo shell, ejecutar `docker exec container-django python3 manage.py collectstatic`
+    1. En el mismo shell, ejecutar `docker exec -it container-django python3 manage.py createsuperuser`, responder las preguntas. Esto crea un primer usuario en Django.
+    1. Cerrar el nuevo shell.
 1. Visitar la página de administración de Django (http://localhost/admin/core/user/) y proveer las credenciales del paso anterior. Editar el único usuario existente. Al final, en el dropdown que tiene el valor "type: DemoUser", cambiarlo a Admin. Esto permitirá que el usuario pueda crear vuelos y desbloqueará la página de administración. Guardar los cambios.
 1. Agregar el estilo usado por los índices de vegetación a Geoserver:
     1. Visitar la página de administración de Geoserver (http://localhost/geoserver/geoserver/web)
@@ -42,7 +43,7 @@ Para detener los contenedores, se presiona Ctrl+C en el shell que contiene los l
 1. Instalar los paquetes de NPM.
 1. Crear el archivo `settings.ini` y llenarlo con los secretos.
 1. Iniciar los contenedores de Docker.
-1. Ejecutar las migraciones en el contenedor de Django y crear un primer superusuario.
+1. Ejecutar las migraciones en el contenedor de Django, recolectar los archivos estáticos y crear un primer superusuario.
 1. Algunos pasos adicionales para configurar Geoserver, detallados en [el README](https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/README.md).
 
 Puede ser conveniente programar el OS para que ejecute el comando para ejecutar los contenedores cada vez que el OS arranque.
