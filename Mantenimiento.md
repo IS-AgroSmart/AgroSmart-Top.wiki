@@ -14,4 +14,4 @@ Si se ha actualizado el código en el repositorio y hay que desplegar la nueva v
 1. Detener los contenedores con Ctrl+C en la ventana apropiada.
 1. En la misma ventana, ejecutar git pull con los flags apropiados (`git pull --recurse-submodules`)
 1. Volver a ejecutar los contenedores
-1. Si hace falta, aplicar las migraciones de Django ejecutando `docker exec container-django python3 manage.py migrate` en un nuevo terminal mientras los contenedores estén activos.
+1. Si hace falta, aplicar las migraciones de Django ejecutando `docker exec container-django python3 manage.py migrate` en un nuevo terminal mientras los contenedores estén activos. Posteriormente, reiniciar los contenedores (Ctrl+C en la ventana de Docker, y luego `PREFIX=$(pwd) docker-compose up`)
