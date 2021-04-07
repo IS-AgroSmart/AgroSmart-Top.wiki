@@ -24,7 +24,7 @@
 ![Hacer clic en "Add a new Style"](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/geoserver_styles_2.png)
     1. Rellenar el formulario. El nombre debe ser exactamente `gradient`. Dejar el Workspace en blanco y el formato en SLD, como debe ser por defecto. En el cuadro de texto, pegar los contenidos de <https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/gradient.xml>
 ![Completar el formulario para el nuevo estilo](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/geoserver_styles_3.png)
-    1. Hacer clic en Submit, abajo. Verificar que la lista de estilos ahora contenga una nueva entrada llamada `gradient`.
+    1. Hacer clic en Submit, abajo (no visible en la imagen). Verificar que la lista de estilos ahora contenga una nueva entrada llamada `gradient`.
 1. Subir la imagen de la leyenda al container de Geoserver: Con los containers activos, abrir un nuevo shell en `~/AgroSmart` y ejecutar `docker cp gradient.png container-geoserver:/opt/geoserver/data_dir/styles/gradient.png`
 
 # Ejecución
@@ -35,7 +35,7 @@ Para detener los contenedores, se presiona Ctrl+C en el shell que contiene los l
 
 # Instalación en servidor (production)
 
-<https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/README.md> contiene instrucciones detalladas para el despliegue de la aplicación. Los pasos son muy similares a la instalación para desarrollo, con las diferencias de que no es necesario instalar IDES y se deberían elegir contraseñas más seguras, y se sigue a la rama `deploy` en vez de `master`. La versión simplificada es:
+<https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/README.md> contiene instrucciones detalladas para el despliegue de la aplicación. Los pasos son muy similares a la instalación para desarrollo, con las diferencias de que no es necesario instalar IDEs y se deberían elegir contraseñas más seguras, y se sigue a la rama `deploy` en vez de `master`. La versión simplificada es:
 
 1. Actualizar el OS, instalar los paquetes necesarios.
 1. Clonar el repositorio con sus submódulos.
