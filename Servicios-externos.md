@@ -17,11 +17,13 @@ Se usa una cuenta de Gmail para enviar correos electrónicos de recuperación de
 
 # SonarCloud
 
-[SonarCloud](https://sonarcloud.io/) está enlazado con la organización de Github y analiza automáticamente el código en cada commit. En el caso de un PR, el bot de SonarCloud deja un comentario sobre la calidad del código, y es necesario que el análisis termine antes de que se pueda hacer merge. Actualmente, SonarCloud sólo analiza el backend (la carpeta app/frontend está ignorada manualmente), porque SonarCloud no soporta Vue.
+[SonarCloud](https://sonarcloud.io/) está enlazado con la organización de Github y analiza automáticamente el código en cada commit. En el caso de un PR, el bot de SonarCloud deja un comentario sobre la calidad del código, y es necesario que el análisis termine antes de que se pueda hacer merge. SonarCloud sólo analiza el backend (la carpeta app/frontend está ignorada manualmente), porque SonarCloud no soporta Vue.
 El análisis más reciente puede monitorearse en <https://sonarcloud.io/dashboard?id=IS-AgroSmart_MVP>.
 
-# Stripe
+# ~Stripe~
 
-**Aún no está implementado**
+**~Aún no está implementado~**
 
-Hay planes para usar Stripe como procesador de pagos, de forma que los clientes puedan pagar sus suscripciones mensuales directamente en línea.
+~Hay planes para usar Stripe como procesador de pagos, de forma que los clientes puedan pagar sus suscripciones mensuales directamente en línea.~
+
+UPDATE: Stripe no opera en Ecuador, por lo que no sería posible usarlos. Es posible que PayPal for Business sí opere en Ecuador.
