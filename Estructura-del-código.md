@@ -14,8 +14,8 @@ Cuando se clona el repositorio principal (<https://github.com/IS-AgroSmart/AgroS
     * geoext/ es una colección de archivos HTML y JS que se usan en el visualizador de proyectos. El visualizador de proyectos está en geoext/examples/tree/panel.html.
   * frontend: Contiene el código de la aplicación de Vue. Aunque está en la carpeta de Django, NO es parte de la aplicación del servidor. Los archivos y carpetas principales son:
     * package.json: Contiene las dependencias y comandos de NPM.
-    * public/: Sólo index.html es de interés. El resto de archivos y carpetas no se usan en la aplicación.
-    * src/components: Contiene los componentes de Vue. La mayoría de componentes corresponden a una ventana en la aplicación web. Las excepciones son los archivos terminados en *Partial.vue (AddNewFlightPartial, AdminElementListPartial, FlightPartial y ProjectPartial), AddNewProject y Navbar, que son incluidos en otros componentes. Además:
+    * public/: `index.html` contiene el HTML base de la aplicación web.
+    * src/components: Contiene los componentes de Vue. La mayoría de componentes corresponden a una ventana en la aplicación web. Las excepciones son los archivos terminados en *Partial.vue (AddNewFlightPartial, AdminElementListPartial, FlightPartial y ProjectPartial), AddNewProject, CustomFooter, DiskSpaceIndicator y Navbar, que son incluidos en otros componentes. Además:
     * App.vue es el punto de entrada de la aplicación y define el layout.
-    * main.js contiene el router que mapea URLs a componentes, y algunas funciones que se asignan a Vue.prototype para que estén disponibles globalmente en la aplicación como propiedades del objeto this.
-    * test/: Contiene tests unitarios para el frontend, en archivos .spec.js que usan [Jest](https://jestjs.io/) para realizar aserciones sobre la interfaz gráfica.
+    * main.js contiene el router que mapea URLs a componentes, y algunas funciones que se asignan a Vue.prototype para que estén disponibles globalmente en la aplicación como propiedades del objeto `this`.
+    * test/: Contiene tests unitarios para el frontend, en archivos `.spec.js` que usan [Jest](https://jestjs.io/) para realizar aserciones sobre la interfaz gráfica.
