@@ -26,4 +26,7 @@ El análisis más reciente puede monitorearse en <https://sonarcloud.io/dashboar
 
 ~Hay planes para usar Stripe como procesador de pagos, de forma que los clientes puedan pagar sus suscripciones mensuales directamente en línea.~
 
-UPDATE: Stripe no opera en Ecuador, por lo que no sería posible usarlos. Es posible que PayPal for Business sí opere en Ecuador.
+UPDATE: Stripe no opera en Ecuador, por lo que no sería posible usarlos. Es posible que PayPal for Business sí opere en Ecuador. De ser así, algunos links de interés son:
+
+* https://developer.paypal.com/docs/business/subscriptions/#3-create-payment-button
+* https://developer.paypal.com/docs/subscriptions/integrate/
