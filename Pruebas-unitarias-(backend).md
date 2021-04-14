@@ -17,3 +17,7 @@ Las pruebas de los modelos no deberían acceder a las vistas, sino crear directa
 # Pruebas de vistas y viewsets
 
 En las pruebas de vistas y viewsets se accede a URLs específicas de la aplicación y se evalúa si el JSON retornado (únicamente JSON, porque la aplicación sólo expone una API) contiene los datos esperados. Para establecer cuáles son los datos deseados, previamente se deben haber creado instancias de los modelos de la misma forma que en las pruebas de modelos, de manera que se pueda evaluar si, por ejemplo, el array de vuelos que pertenecen al usuario actual que se encuentra en el JSON retornado coincide con la lista de vuelos que se asignaron manualmente al usuario.
+
+# Ejecución de las pruebas
+
+Para ejecutar las pruebas del backend, se debe ejecutar el comando `pytest` en la carpeta `app`. Para una mayor velocidad de ejecución, se puede usar `pytest -n 4`, reemplazando 4 con el número de núcleos de procesador disponibles. Este comando paraleliza los tests para un uso más eficiente del procesador.
