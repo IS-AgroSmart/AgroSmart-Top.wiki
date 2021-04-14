@@ -11,6 +11,9 @@
   * [Mantenimiento](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Mantenimiento)
   * [Repos y branches](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Git,-commits-y-branches)
 * [Pruebas](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Testing)
+  * [Backend](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Pruebas-unitarias-(backend))
+  * [Frontend](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Pruebas-unitarias-(frontend))
+  * [Integración](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Pruebas-de-integraci%C3%B3n-con-Cypress)
 * Integración continua
   * [Github Actions](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Integraci%C3%B3n-continua)
   * [Monitoreo](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Observabilidad-y-monitoreo)
