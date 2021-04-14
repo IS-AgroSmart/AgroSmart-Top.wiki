@@ -7,9 +7,9 @@
 1. Instalar NPM y Git.
 1. Clonar el repositorio raíz en alguna carpeta (p. ej., `~/AgroSmart`): `git clone --recurse-submodules https://github.com/IS-AgroSmart/AgroSmart-Top ~/AgroSmart`. Atención: el flag `--recurse-submodules` es indispensable.
 1. Instalar los paquetes de NPM necesarios para el frontend: `cd ~/AgroSmart/app/frontend; npm install`. Verificar que se haya creado la carpeta `~/AgroSmart/app/frontend/node_modules`
-1. Crear el archivo `~/AgroSmart/app/IngSoft1/settings.ini`, llenarlo con los secretos necesarios. Este archivo está agregado al .gitignore y NUNCA debe ser expuesto. Los desarrolladores anteriores tienen (o, al menos, deben tener) una copia.
-1. Abrir un shell en `~/AgroSmart` y ejecutar `PREFIX=$(pwd) docker-compose up`. La primera ejecución tomará bastante tiempo en iniciar, ya que se deben descargar y construir imágenes de Docker relativamente grandes.
-1. Cuando todos los contenedores se hayan iniciado y `http://localhost` muestre la página de login, configurar el contenedor de Django:
+1. Crear el archivo `~/AgroSmart/.env`, llenarlo con los secretos necesarios. Este archivo está agregado al .gitignore y NUNCA debe ser expuesto al mundo. Los desarrolladores anteriores tienen (o, al menos, deben tener) una copia.
+1. Abrir un shell en `~/AgroSmart` y ejecutar `docker-compose up`. La primera ejecución tomará bastante tiempo en iniciar, ya que se deben descargar y compilar imágenes de Docker relativamente grandes.
+1. Cuando todos los contenedores se hayan iniciado y http://localhost muestre la página de login, configurar el contenedor de Django:
     1. Abrir otro shell y ejecutar `docker exec container-django python3 manage.py migrate`
     1. En el mismo shell, ejecutar `docker exec container-django python3 manage.py collectstatic`
     1. En el mismo shell, ejecutar `docker exec -it container-django python3 manage.py createsuperuser`, responder las preguntas. Esto crea un primer usuario en Django.
@@ -29,7 +29,7 @@
 
 # Ejecución
 
-Cuando se desee ejecutar los contenedores, se debe abrir un shell en la carpeta raíz de la aplicación (aquí `~/AgroSmart`) y ejecutar `PREFIX=$(pwd) docker-compose up`. La aplicación estará disponible en el puerto 80 (<http://localhost>).
+Cuando se desee ejecutar los contenedores, se debe abrir un shell en la carpeta raíz de la aplicación (aquí `~/AgroSmart`) y ejecutar `docker-compose up`. La aplicación estará disponible en el puerto 80 (<http://localhost>).
 
 Para detener los contenedores, se presiona Ctrl+C en el shell que contiene los logs de Docker. Esto envía una señal de apagado a todos los contenedores.
 
@@ -41,7 +41,7 @@ Para detener los contenedores, se presiona Ctrl+C en el shell que contiene los l
 1. Clonar el repositorio con sus submódulos.
 1. Cambiar a la rama `deploy`.
 1. Instalar los paquetes de NPM.
-1. Crear el archivo `settings.ini` y llenarlo con los secretos.
+1. Crear el archivo `.env` y llenarlo con los secretos.
 1. Iniciar los contenedores de Docker.
 1. Ejecutar las migraciones en el contenedor de Django, recolectar los archivos estáticos y crear un primer superusuario.
 1. Algunos pasos adicionales para configurar Geoserver, detallados en [el README](https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/README.md).
