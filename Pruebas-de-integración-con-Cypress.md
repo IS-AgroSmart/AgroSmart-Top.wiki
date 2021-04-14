@@ -1,5 +1,3 @@
-# Pruebas de integración
-
 Se usa [Cypress](https://cypress.io) para ejecutar pruebas de integración. A diferencia de las [pruebas unitarias en el frontend](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Pruebas-unitarias-(frontend)), estas pruebas se ejecutan sobre un navegador real (actualmente Chrome) e interactúan con la aplicación de forma similar a un usuario (esto es, haciendo clic en botones, escribiendo con un teclado simulado y revisando si el elemento X es visible en la página). 
 
 ![Ejemplo de ejecución de pruebas en Cypress](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/cypress_run.png)
