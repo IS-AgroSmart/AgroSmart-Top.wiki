@@ -6,6 +6,11 @@ Abajo se muestra un único testcase, con anotaciones. El testcase simula las lla
 
 ![Detalle de un testcase, con simulación de backend](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/cypress_testcase_breakdown.png)
 
-## Ejecución de las pruebas
+# Ejecución de las pruebas
 
-TODO
+Las pruebas de integración pueden ejecutarse con `npm run test:e2e` en la carpeta `app/frontend`. Esto inicia el servidor de Vue y abre una ventana de Cypress. Desde esta ventana, se puede ejecutar un único archivo de pruebas, para mayor velocidad, o todas las pruebas. Los tests se ejecutan automáticamente cada vez que se cambia un archivo, de forma que es posible editar el código en paralelo con las pruebas.
+
+![UI de Cypress](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/cypress_ui.png)
+
+# Estructura de las pruebas
+
