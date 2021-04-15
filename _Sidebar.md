@@ -14,6 +14,7 @@
   * [Backend](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Pruebas-unitarias-(backend))
   * [Frontend](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Pruebas-unitarias-(frontend))
   * [Integración](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Pruebas-de-integraci%C3%B3n-con-Cypress)
-* Integración continua
+* Integración continua/CD
   * [Github Actions](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Integraci%C3%B3n-continua)
+  * [CD](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Continuous-Deployment-(CD))
   * [Monitoreo](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Observabilidad-y-monitoreo)
