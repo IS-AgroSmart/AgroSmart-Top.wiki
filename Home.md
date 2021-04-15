@@ -20,5 +20,5 @@ Las siguientes secciones contienen información útil para la operación continu
 
 * [Testing](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Testing)
 * [Integración continua](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Integraci%C3%B3n-continua)
-* [Continuous Delivery (CD)](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Continuous-Deployment-(CD))
+* [Continuous Deployment (CD)](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Continuous-Deployment-(CD))
 * [Observabilidad y monitoreo](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Observabilidad-y-monitoreo)
