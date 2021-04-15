@@ -13,5 +13,6 @@ Se puede acceder a los logs de un contenedor específico con `docker logs <nombr
 Si se ha actualizado el código en el repositorio y hay que desplegar la nueva versión, se necesitan los siguientes pasos (más detallados en [el README de AgroSmart-Top](https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/README.md)):
 1. Detener los contenedores con Ctrl+C en la ventana apropiada.
 1. En la misma ventana, ejecutar git pull con los flags apropiados (`git pull --recurse-submodules`)
+1. Ejecutar `npm install` en `~/AgroSmart/app/frontend`
 1. Volver a ejecutar los contenedores
 1. Si hace falta, aplicar las migraciones de Django ejecutando `docker exec container-django python3 manage.py migrate` en un nuevo terminal mientras los contenedores estén activos. Posteriormente, reiniciar los contenedores (Ctrl+C en la ventana de Docker, y luego `PREFIX=$(pwd) docker-compose up`)
