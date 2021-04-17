@@ -15,6 +15,7 @@ Las siguientes secciones son informativas. Explican la arquitectura del sistema,
 * [Lenguajes y librerías](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Lenguajes-y-librer%C3%ADas)
 * [Estructura del código](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Estructura-del-c%C3%B3digo)
 * [Servicios externos](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Servicios-externos)
+* [Seguridad](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Modelo-de-seguridad)
 
 Las siguientes secciones contienen información útil para la operación continua del sistema (la filosofía de pruebas, mecanismos de CI y monitoreo de rendimiento y estado)
 
