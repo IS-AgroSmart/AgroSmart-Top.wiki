@@ -25,7 +25,28 @@
     1. Rellenar el formulario. El nombre debe ser exactamente `gradient`. Dejar el Workspace en blanco y el formato en SLD, como debe ser por defecto. En el cuadro de texto, pegar los contenidos de <https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/gradient.xml>
 ![Completar el formulario para el nuevo estilo](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/geoserver_styles_3.png)
     1. Hacer clic en Submit, abajo (no visible en la imagen). Verificar que la lista de estilos ahora contenga una nueva entrada llamada `gradient`.
-1. Subir la imagen de la leyenda al container de Geoserver: Con los containers activos, abrir un nuevo shell en `~/AgroSmart` y ejecutar `docker cp gradient.png container-geoserver:/opt/geoserver/data_dir/styles/gradient.png`
+1. Cambiar algunas configuraciones de Geoserver:
+    1. Visitar la página de administración de Geoserver (http://localhost/geoserver/geoserver/web)
+    1. Iniciar sesión, si hace falta (las credenciales por defecto son `admin/geoserver`)
+    1. Volver a la URL http://localhost/geoserver/geoserver/web (el servidor redirige automáticamente a http://localhost/geoserver/web después del login, pero esta URL no es válida)
+    1. Hacer clic en la opción "Global" en el sidebar de la izquierda, en la sección "Settings". En la ventana, desactivar el checkbox "Enable Global Services" (esto impide que se puedan listar todos los workspaces existentes, y obliga a conocer el UUID de un workspace para acceder a sus datos), y cambiar el "Number of decimals (GML and GeoJSON output)" de 4 a 6 (esto aumenta la precisión de las coordenadas retornadas por los archivos vectoriales).
+![Cambiar las opciones globales](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/geoserver_global_settings.png)
+    1. Hacer clic en Submit, abajo (no visible en la imagen). Verificar que las configuraciones se hayan guardado.
+    1. Hacer clic en la opción "WFS" en el sidebar de la izquierda, en la sección "Services". En el formulario, buscar la sección "Service Level" (aproximadamente a la mitad de la página) y cambiarla de "Complete" a "Basic". Esto hace que los archivos vectoriales sean de sólo lectura, al desactivar las operaciones que permiten cambiar las propiedades.
+![Cambiar el Service Level en WFS de Complete a Basic](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/geoserver_wfs_settings.png)
+    1. Hacer clic en Submit, abajo (no visible en la imagen). Verificar que las configuraciones se hayan guardado.
+1. Cambiar la contraseña de administrador de Geoserver:
+    1. Visitar la página de administración de Geoserver (http://localhost/geoserver/geoserver/web)
+    1. Iniciar sesión, si hace falta (las credenciales por defecto son `admin/geoserver`)
+    1. Volver a la URL http://localhost/geoserver/geoserver/web (el servidor redirige automáticamente a http://localhost/geoserver/web después del login, pero esta URL no es válida)
+    1. Hacer clic en la opción "Users, Groups, Roles" en el sidebar de la izquierda, en la sección "Security". Seleccionar la pestaña "Users/Groups" y hacer clic en el nombre de "admin", que debería ser el único usuario existente.
+![Configurar el usuario admin](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/geoserver_auth_page.png)
+    1. Cambiar la contraseña por el valor del campo `GEOSERVER_PASSWORD` en `~/AgroSmart/.env`. Alternativamente, generar una contraseña aleatoria, escribirla en estos dos campos y luego guardarla en `~/AgroSmart/.env`. Esta contraseña será usada por Django para autenticar los requests a la API REST de Geoserver.
+![Cambiar la contraseña de admin](https://github.com/IS-AgroSmart/docs/blob/master/geoserver_change_pw.png)
+    1. Hacer clic en Submit, abajo (no visible en la imagen).
+    1. Cerrar sesión en Geoserver, volver a iniciar sesión con la nueva contraseña y verificar que se haya guardado.
+1. Subir la imagen de la leyenda al container de Geoserver: Con los containers activos, abrir un nuevo shell en `~/AgroSmart` y ejecutar `docker cp geoserver_data/gradient.png container-geoserver:/opt/geoserver/data_dir/styles/gradient.png`
+1. Subir la configuración de seguridad de la API al container de Geoserver: Con los containers activos, abrir un nuevo shell en `~/AgroSmart` y ejecutar `docker cp geoserver_data/rest.properties container-geoserver:/opt/geoserver/data_dir/security/rest.properties`
 
 # Ejecución
 
@@ -44,6 +65,6 @@ Para detener los contenedores, se presiona Ctrl+C en el shell que contiene los l
 1. Crear el archivo `.env` y llenarlo con los secretos.
 1. Iniciar los contenedores de Docker.
 1. Ejecutar las migraciones en el contenedor de Django, recolectar los archivos estáticos y crear un primer superusuario.
-1. Algunos pasos adicionales para configurar Geoserver, detallados en [el README](https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/README.md).
+1. Los pasos adicionales para configurar Geoserver, detallados más arriba.
 
 Puede ser conveniente programar el OS para que ejecute el comando para ejecutar los contenedores cada vez que el OS arranque.
