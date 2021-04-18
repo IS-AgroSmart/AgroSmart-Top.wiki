@@ -48,6 +48,6 @@ La mayoría de merges no darán problemas. Si se han cambiado líneas de `docker
 * El contenedor de Traefik debe exponer el puerto 443 (línea `- "443:443"` en `ports:`)
 * El contenedor de Traefik debe incluir un volumen `- "./letsencrypt:/letsencrypt"` en `volumes:` (esto expone la carpeta `/letsencrypt` del container al host y permite que la información del certificado SSL persista).
 
-Además, el archivo `prometheus/prometheus.yml` en el commit resultante debe incluir la línea `targets: ['https://container-traefik:443']` en el job con `job_name: 'traefik'`.
+Además, el archivo `prometheus/prometheus.yml` en el commit resultante debe incluir las líneas `scheme: https` y `targets: ['container-traefik']` en el job con `job_name: 'traefik'`.
 
 ![Diferencias entre deploy y master](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/deploy_diff.png)
