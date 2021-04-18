@@ -10,7 +10,9 @@ Se puede acceder a los logs de un contenedor específico con `docker logs <nombr
 
 # Actualizar el código
 
-Si se ha actualizado el código en el repositorio y hay que desplegar la nueva versión, se necesitan los siguientes pasos (más detallados en [el README de AgroSmart-Top](https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/README.md)):
+Si se ha actualizado el código en el repositorio y hay que desplegar la nueva versión, se deben seguir las instrucciones de [esta página](https://github.com/IS-AgroSmart/AgroSmart-Top/wiki/Continuous-Deployment-(CD)). En resumen: Github Actions despliega automáticamente las nuevas versiones del código, cada vez que se crea un Release. 
+
+Si por alguna razón hay que desplegar manualmente una nueva versión, se necesitan los siguientes pasos (más detallados en [el README de AgroSmart-Top](https://github.com/IS-AgroSmart/AgroSmart-Top/blob/master/README.md)):
 1. Detener los contenedores con Ctrl+C en la ventana apropiada.
 1. En la misma ventana, ejecutar git pull con los flags apropiados (`git pull --recurse-submodules`)
 1. Ejecutar `npm install` en `~/AgroSmart/app/frontend`
