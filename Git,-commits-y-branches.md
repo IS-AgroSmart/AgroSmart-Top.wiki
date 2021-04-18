@@ -26,7 +26,11 @@ Los commits con mensaje "Merge branch 'master' into deploy" pertenecen a la rama
 
 ## `deploy` vs. `master`
 
-<https://github.com/IS-AgroSmart/AgroSmart-Top> tiene dos ramas principales: `master` y `deploy`. El contenido es el mismo, excepto los cambios en `docker-compose.yml` que son necesarios para agregar certificados HTTPS al servidor. [Esta](https://github.com/IS-AgroSmart/AgroSmart-Top/compare/deploy) es la comparación entre ambas ramas: sólo hay un archivo diferente.
+<https://github.com/IS-AgroSmart/AgroSmart-Top> tiene dos ramas principales: `master` y `deploy`. El contenido es el mismo, excepto:
+* Los cambios en `docker-compose.yml` que son necesarios para agregar certificados HTTPS al servidor, y redirigir todo el tráfico a endpoints HTTPS
+* Una modificación en la configuración de Prometheus (`prometheus/prometheus.yml`) para que acceda a las métricas de Traefik en el puerto 443 en vez del puerto 80
+
+[Esta](https://github.com/IS-AgroSmart/AgroSmart-Top/compare/deploy) es la comparación entre ambas ramas: sólo hay dos archivos diferentes (ver la pestaña "Files changed").
 
 Para integrar los cambios de `master` en `deploy`, hay que hacer un merge de `master` a `deploy`. Nótese que este merge va en la dirección contraria a la mayoría de merges, que integran los cambios de una rama a `master`. Por lo tanto, los comandos necesarios son:
 
@@ -35,7 +39,7 @@ git checkout deploy
 git merge master
 ```
 
-La mayoría de merges no darán problemas. Si se han cambiado líneas de `docker-compose.yml` y Git no consigue determinar los cambios necesarios para el merge, habrá un conflicto que deberá resolverse manualmente. Debe verificarse que el commit resultante cumpla las siguientes condiciones:
+La mayoría de merges no darán problemas. Si se han cambiado líneas de `docker-compose.yml` o `prometheus/prometheus.yml` y Git no consigue determinar los cambios necesarios para el merge, habrá un conflicto que deberá resolverse manualmente. Debe verificarse que el archivo `docker-compose.yml` en el commit resultante cumpla las siguientes condiciones:
 
 * Los contenedores de Traefik, Geoserver, Vue, Django, NodeODM y Grafana deben incluir el label `traefik.http.routers.???.entrypoints=websecure`
 * Los contenedores de Traefik, Geoserver, Vue, Django, NodeODM y Grafana deben incluir el label  ``traefik.http.routers.???.rule=Host(`flysensorec.com`) && ???`` (esto es, deben verificar que el host sea `flysensorec.com`, antes de las rutas propiamente dichas)
@@ -43,5 +47,7 @@ La mayoría de merges no darán problemas. Si se han cambiado líneas de `docker
 * El contenedor de Traefik debe incluir los flags para crear el entrypoint `websecure` en el puerto 443, y para redirigir el entrypoint `web` a `websecure`.
 * El contenedor de Traefik debe exponer el puerto 443 (línea `- "443:443"` en `ports:`)
 * El contenedor de Traefik debe incluir un volumen `- "./letsencrypt:/letsencrypt"` en `volumes:` (esto expone la carpeta `/letsencrypt` del container al host y permite que la información del certificado SSL persista).
+
+Además, el archivo `prometheus/prometheus.yml` en el commit resultante debe incluir la línea `targets: ['https://container-traefik:443']` en el job con `job_name: 'traefik'`.
 
 ![Diferencias entre deploy y master](https://raw.githubusercontent.com/IS-AgroSmart/docs/master/deploy_diff.png)
