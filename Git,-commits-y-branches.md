@@ -30,7 +30,7 @@ Los commits con mensaje "Merge branch 'master' into deploy" pertenecen a la rama
 * Los cambios en `docker-compose.yml` que son necesarios para agregar certificados HTTPS al servidor, y redirigir todo el tráfico a endpoints HTTPS
 * Una modificación en la configuración de Prometheus (`prometheus/prometheus.yml`) para que acceda a las métricas de Traefik en el puerto 443 en vez del puerto 80
 
-[Esta](https://github.com/IS-AgroSmart/AgroSmart-Top/compare/deploy) es la comparación entre ambas ramas: sólo hay dos archivos diferentes (ver la pestaña "Files changed").
+[Esta](https://github.com/IS-AgroSmart/AgroSmart-Top/compare/751526ec76d48e6bfa65ec7ed32288f8333092cd...b6c964be24fa2122df5804265220172e86dff7ae) es la comparación entre ambas ramas: sólo hay dos archivos diferentes (ver la pestaña "Files changed").
 
 Para integrar los cambios de `master` en `deploy`, hay que hacer un merge de `master` a `deploy`. Nótese que este merge va en la dirección contraria a la mayoría de merges, que integran los cambios de una rama a `master`. Por lo tanto, los comandos necesarios son:
 
