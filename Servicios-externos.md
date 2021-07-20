@@ -15,7 +15,7 @@ Se usa [Firebase](https://firebase.google.com) para enviar notificaciones a la a
 
 Se usa una cuenta de Gmail para enviar correos electrónicos de recuperación de contraseña. Las credenciales de acceso están en el archivo settings.ini, que no debe ser subido jamás al repositorio de Github (está agregado a `.gitignore` por este motivo). 
 
-** UPDATE: En caso de necesitarse una solución dedicada, se puede usar [SendInBlue](https://www.sendinblue.com/) o [Mailjet](https://www.mailjet.com/). Ninguno de estos servicios requiere tarjeta de crédito. Mailjet tiene un servicio SMTP. Ambos permiten enviar emails desde un dominio personalizado (en este caso, `...@flysensorec.com)
+**UPDATE:** En caso de necesitarse una solución dedicada, se puede usar [SendInBlue](https://www.sendinblue.com/) o [Mailjet](https://www.mailjet.com/). Ninguno de estos servicios requiere tarjeta de crédito. Mailjet tiene un servicio SMTP. Ambos permiten enviar emails desde un dominio personalizado (en este caso, `...@flysensorec.com)
 
 # SonarCloud
 
